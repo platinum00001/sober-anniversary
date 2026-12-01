@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Root to Rise — Sober anniversary</title>
+  <meta name="description" content="A private sobriety anniversary tracker for the Root to Rise recovery community. Your data stays on this device.">
+  <meta name="theme-color" content="#f4efe4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="site-header">
+      <div class="brand">
+        <img src="sprout.svg" width="44" height="44" alt="">
+        <p class="brand-name">Root to Rise<span>Sober anniversary</span></p>
+      </div>
+      <button type="button" id="settings-btn" class="btn btn-secondary btn-small" hidden>Settings</button>
+    </header>
+
+    <main id="main">
+      <noscript>
+        <p class="lede">This tracker runs in your browser and needs JavaScript. It still keeps your data on this device.</p>
+      </noscript>
+
+      <section id="view-onboarding" hidden aria-labelledby="onboard-title">
+        <img class="hero-mark" src="favicon.svg" width="80" height="80" alt="">
+        <h1 id="onboard-title" tabindex="-1">Start your counter</h1>
+        <p class="lede">A private place to keep your sobriety date. All pathways welcome.</p>
+        <form id="onboard-form" novalidate>
+          <label class="field" for="onboard-name">First name or nickname (optional)
+            <input id="onboard-name" name="name" type="text" maxlength="40" autocomplete="nickname" autocapitalize="words">
+          </label>
+          <label class="field" for="onboard-date">Sobriety date
+            <input id="onboard-date" name="soberDate" type="date" required autocomplete="off">
+          </label>
+          <p id="onboard-error" class="error" aria-live="polite"></p>
+          <button type="submit" class="btn">Start my counter</button>
+        </form>
+      </section>
+
+      <section id="view-home" hidden aria-labelledby="day-heading">
+        <p id="greeting" class="greeting"></p>
+        <article class="card hero">
+          <h1 id="day-heading" tabindex="-1">
+            <span id="day-count">0</span>
+            <span id="day-unit">days sober</span>
+          </h1>
+          <p id="span-line" class="span-line"></p>
+        </article>
+        <div class="stack">
+          <button type="button" id="open-celebrate" class="btn" hidden>Open today's celebration</button>
+          <button type="button" id="share-open" class="btn">Create share card</button>
+        </div>
+        <article class="card next" aria-labelledby="next-heading">
+          <h2 id="next-heading">Next milestone</h2>
+          <p id="next-label" class="next-label"></p>
+          <p class="next-when"><span id="next-count"></span><span aria-hidden="true"> · </span><time id="next-date"></time></p>
+          <button type="button" id="reminder-btn" class="btn btn-secondary">Add a calendar reminder</button>
+        </article>
+        <section aria-labelledby="badge-heading">
+          <h2 id="badge-heading" class="with-mark"><img src="sprout.svg" width="28" height="28" alt="">Milestones</h2>
+          <ul id="badge-list" class="badge-list"></ul>
+        </section>
+      </section>
+
+      <section id="view-celebrate" hidden aria-labelledby="celebrate-title">
+        <div class="celebrate">
+          <div id="confetti" class="confetti" aria-hidden="true"></div>
+          <div class="celebrate-content">
+            <img class="hero-mark" src="favicon.svg" width="72" height="72" alt="">
+            <p class="kicker">Today</p>
+            <h1 id="celebrate-title" tabindex="-1"></h1>
+            <p id="celebrate-note">This is a milestone day.</p>
+            <p id="coffee-note" class="coffee" hidden></p>
+            <p id="celebrate-next" class="celebrate-next"></p>
+            <div class="stack">
+              <button type="button" id="celebrate-home" class="btn">Back to my counter</button>
+              <button type="button" id="celebrate-share" class="btn btn-secondary">Create share card</button>
+              <button type="button" id="celebrate-reminder" class="btn btn-secondary">Add a calendar reminder</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" hidden aria-labelledby="settings-title">
+        <h1 id="settings-title" tabindex="-1">Settings</h1>
+        <p class="lede">Your name and date stay on this device.</p>
+        <form id="settings-form" novalidate>
+          <label class="field" for="settings-name">First name or nickname (optional)
+            <input id="settings-name" name="name" type="text" maxlength="40" autocomplete="nickname" autocapitalize="words">
+          </label>
+          <label class="field" for="settings-date">Sobriety date
+            <input id="settings-date" name="soberDate" type="date" required autocomplete="off">
+          </label>
+          <p id="settings-error" class="error" aria-live="polite"></p>
+          <div class="stack">
+            <button type="submit" class="btn">Save</button>
+            <button type="button" id="settings-back" class="btn btn-secondary">Back</button>
+          </div>
+        </form>
+        <div class="danger-zone">
+          <h2>Reset</h2>
+          <p>This removes your name and sobriety date from this device.</p>
+          <button type="button" id="settings-reset" class="btn btn-danger">Reset all data</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="crisis">If you are in crisis, call or text <a href="tel:988">988</a></p>
+      <p><a href="https://linktr.ee/roottorisema" rel="noopener noreferrer">https://linktr.ee/roottorisema</a></p>
+      <p class="privacy">Your data never leaves this device.</p>
+    </footer>
+  </div>
+
+  <div id="share-dialog" class="dialog-backdrop" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <h2 id="share-title" tabindex="-1">Milestone card</h2>
+      <div class="canvas-wrap">
+        <canvas id="share-canvas" width="1080" height="1350">Milestone card preview</canvas>
+      </div>
+      <p id="share-summary" class="sr-only"></p>
+      <label class="field" for="share-milestone">Milestone
+        <select id="share-milestone"></select>
+      </label>
+      <fieldset id="share-name-choice">
+        <legend>Name on the card</legend>
+        <div class="choice-list">
+          <label class="choice"><input type="radio" name="share-name" value="name">Use my name</label>
+          <label class="choice"><input type="radio" name="share-name" value="anonymous">Anonymous</label>
+        </div>
+      </fieldset>
+      <p id="share-anon-note" hidden>The card will say Anonymous. You can add a name in Settings.</p>
+      <p id="share-status" class="form-note" aria-live="polite"></p>
+      <div class="stack">
+        <button type="button" id="download-btn" class="btn">Download</button>
+        <button type="button" id="share-btn" class="btn btn-secondary">Share</button>
+        <button type="button" id="share-close" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reset-dialog" class="dialog-backdrop" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+      <h2 id="reset-title" tabindex="-1">Reset all data?</h2>
+      <p>This removes your name and sobriety date from this device.</p>
+      <div class="stack">
+        <button type="button" id="reset-confirm" class="btn btn-danger">Erase my data</button>
+        <button type="button" id="reset-cancel" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="dates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
