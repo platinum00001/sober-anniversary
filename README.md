@@ -4,6 +4,8 @@ A private sobriety counter for Root to Rise, a recovery community and café prog
 
 **Live site:** https://platinum00001.github.io/sober-anniversary/
 
+GitHub still needs Pages turned on once before that address will load. Open the repository **Settings → Pages**, set **Source** to **GitHub Actions**, then re-run the failed **Deploy GitHub Pages** workflow. Later pushes to `main` publish on their own.
+
 ## Edit the café offer
 
 Open `config.js`.
